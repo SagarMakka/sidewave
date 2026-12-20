@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100e13">
+  <meta name="description" content="Sidewave is a one-to-one video chat app for meeting someone new.">
+  <title>Sidewave — Random video chat</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="top"><div class="shell nav">
+    <a class="logo" href="/" aria-label="Sidewave home"><img src="/mark.svg" alt="">sidewave<span>.</span></a>
+    <nav aria-label="Main navigation"><a class="active" href="#lobby" aria-current="page">Lobby</a><button data-open="plans">Plans</button><button data-open="safety">Safety</button></nav>
+    <button class="outline account" id="account"><i data-icon="user"></i><span>Sign in</span></button>
+  </div></header>
+  <main class="shell" id="lobby">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span><span id="market-label">UK PILOT PREVIEW · 18+</span></div>
+        <h1 id="title">Good things<br>start with <em>hi<span>.</span></em></h1>
+        <p>Meet someone new, one video call at a time. Pick who you’d like to meet and see who’s on the other side.</p>
+        <div class="hero-actions"><button class="primary" id="hero-join"><i data-icon="video"></i>Start a wave</button><button class="quiet" data-open="how"><i data-icon="play"></i>How it works</button></div>
+      </div>
+      <div class="hero-visual">
+        <div class="photo"><img src="/hero.jpg" alt="A smiling adult on a video chat" width="1536" height="1024"></div>
+        <div class="sticker" aria-hidden="true"><i data-icon="wave"></i></div>
+      </div>
+    </section>
+    <section class="match-section" id="match" aria-labelledby="match-title">
+      <div class="section-heading"><div><h2 id="match-title">Find your people<span>.</span></h2><p id="match-caption">Select who you’d like to meet.</p></div><span class="chip" id="trial"><i data-icon="spark"></i>Unlimited free matches</span></div>
+      <div class="communities" id="communities" aria-label="Match preferences"></div>
+      <p class="sr-only" id="preferences-description">Sidewave only pairs people who have selected each other’s communities.</p>
+      <div class="room-mode" id="adult-mode" hidden>
+        <label class="check"><input type="checkbox" id="adult-consent">I want to enter an 18+ adult video room. Sexual content may appear. Both people must consent to what happens on the call.</label>
+        <p>An authorised moderator may join a live room to respond to abuse.</p>
+      </div>
+      <div class="start-bar">
+        <div class="start-info"><span class="bar-icon"><i data-icon="video"></i></span><div><strong>Ready to meet someone?</strong><span id="start-detail">Find a match opens your camera with face blur on.</span></div></div>
+        <button class="primary" id="join"><i data-icon="shuffle"></i>Find a match</button>
+      </div>
+      <p class="status lobby-status" id="lobby-status" role="status"></p>
+    </section>
+    <section class="call" id="call" aria-labelledby="call-title" hidden>
+      <div class="section-heading"><div><h2 id="call-title">The random room<span>.</span></h2><p id="call-status" role="status">Waiting for a match</p></div><button id="back" class="outline"><i data-icon="close"></i>Leave room</button></div>
+      <div class="streams">
+        <div class="tile remote-tile"><video id="remote" autoplay playsinline></video><div class="tile-placeholder" id="remote-placeholder"><i data-icon="spark"></i><strong id="remote-message">Looking for someone…</strong><span id="remote-subtitle">We’ll pair you when your preferences line up.</span></div><span class="tile-name" id="peer-label" hidden></span></div>
+        <div class="tile local-tile"><video id="local" autoplay muted playsinline></video><div class="tile-placeholder" id="local-placeholder"><i data-icon="video"></i><strong>Camera is off</strong></div><span class="tile-name">You</span></div>
+      </div>
+      <div class="call-actions"><button class="outline" id="mic" aria-pressed="false"><i data-icon="mic"></i><span>Mute</span></button><button class="outline" id="cam" aria-pressed="false"><i data-icon="video"></i><span>Camera off</span></button><button class="outline" id="reveal" aria-pressed="false" hidden><i data-icon="eye"></i><span>Reveal face</span></button><button class="outline" id="friend" hidden><i data-icon="user-plus"></i><span>Add friend</span></button><button class="outline" id="report" hidden><i data-icon="flag"></i>Report</button><button class="outline" id="block" hidden><i data-icon="block"></i>Block</button><button class="primary" id="next" hidden><i data-icon="shuffle"></i>Next match</button></div>
+      <p class="room-privacy" id="call-privacy" role="status">Face blur is on.</p>
+    </section>
+  </main>
+  <footer class="shell foot"><div><b>sidewave<span>.</span></b><span>18+ only</span></div><div><button data-open="safety">Community rules</button><button data-open="privacy">Privacy</button><button data-open="plans">Plans</button></div></footer>
+  <dialog id="modal" aria-labelledby="modal-title"><div class="dialog-body"><button class="close outline" aria-label="Close dialog" id="close-dialog"><i data-icon="close"></i></button><div id="modal-content"></div></div></dialog>
+</body>
+</html>

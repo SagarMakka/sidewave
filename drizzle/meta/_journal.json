@@ -1,0 +1,9 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {"idx":0,"version":"6","when":1795327200000,"tag":"0000_sidewave","breakpoints":true},
+    {"idx":1,"version":"6","when":1795329000000,"tag":"0001_open_matching","breakpoints":true},
+    {"idx":2,"version":"6","when":1795332600000,"tag":"0002_uk_pilot","breakpoints":true}
+  ]
+}
